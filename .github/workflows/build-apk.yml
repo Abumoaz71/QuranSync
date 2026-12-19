@@ -22,6 +22,20 @@ jobs:
           if [ -z "$SETTINGS" ]; then echo "settings.gradle.kts not found in zip"; exit 1; fi
           echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
 
+      - name: Download fonts
+        run: |
+          D="$PROJECT_DIR/app/src/main/assets/fonts"
+          mkdir -p "$D"
+          B=https://raw.githubusercontent.com/google/fonts/main/ofl
+          get() { curl -fsSL --retry 3 -o "$D/$2" "$B/$1" && echo "ok $2" || { echo "skip $2"; rm -f "$D/$2"; }; }
+          get amiriquran/AmiriQuran-Regular.ttf AmiriQuran-Regular.ttf
+          get amiri/Amiri-Regular.ttf Amiri-Regular.ttf
+          get scheherazadenew/ScheherazadeNew-Regular.ttf ScheherazadeNew-Regular.ttf
+          get "notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf" NotoNaskhArabic.ttf
+          get arefruqaa/ArefRuqaa-Regular.ttf ArefRuqaa-Regular.ttf
+          get lateef/Lateef-Regular.ttf Lateef-Regular.ttf
+          ls -la "$D"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
